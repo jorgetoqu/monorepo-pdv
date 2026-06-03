@@ -1,0 +1,118 @@
+<aside
+  class="sidebar"
+  [class.sidebar--collapsed]="layout.sidebarCollapsed()"
+  [class.sidebar--mobile-open]="layout.mobileMenuOpen()"
+>
+  <div class="sidebar__header" [class.sidebar__header--collapsed]="layout.sidebarCollapsed()">
+    <button
+      type="button"
+      class="sidebar__toggle"
+      (click)="onToggleClick()"
+      [attr.aria-label]="layout.sidebarCollapsed() ? 'Expandir menú' : 'Minimizar menú'"
+    >
+      <app-ui-icon name="menu" size="md" />
+    </button>
+    @if (!layout.sidebarCollapsed()) {
+      <div class="sidebar__brand-mark">
+        <span class="sidebar__brand-icon">
+          <app-ui-icon name="cart" size="md" />
+        </span>
+        <div class="sidebar__brand-text">
+          <span class="sidebar__logo">Abarrotes</span>
+          <span class="sidebar__tagline">Inventario y ventas</span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <nav class="sidebar__nav">
+    @for (group of visibleGroups(); track group.label) {
+      <div class="sidebar__group">
+        @if (layout.sidebarCollapsed()) {
+          @for (item of group.items; track item.route) {
+            <a
+              class="sidebar__link sidebar__link--icon"
+              [routerLink]="item.route"
+              routerLinkActive="sidebar__link--active"
+              [title]="item.label"
+              (click)="closeMobile()"
+            >
+              <span class="sidebar__link-icon">
+                <app-ui-icon [name]="item.icon" size="md" />
+              </span>
+            </a>
+          }
+        } @else {
+          <button
+            type="button"
+            class="sidebar__group-toggle"
+            (click)="layout.toggleGroup(group.label)"
+            [attr.aria-expanded]="layout.isGroupExpanded(group.label)"
+          >
+            <span class="sidebar__group-left">
+              <span class="sidebar__link-icon">
+                <app-ui-icon [name]="group.icon" size="md" />
+              </span>
+              <span class="sidebar__group-label">{{ group.label }}</span>
+            </span>
+            <span
+              class="sidebar__chevron"
+              [class.sidebar__chevron--open]="layout.isGroupExpanded(group.label)"
+            >
+              <app-ui-icon name="chevron" size="sm" />
+            </span>
+          </button>
+          @if (layout.isGroupExpanded(group.label)) {
+            <div class="sidebar__submenu">
+              @for (item of group.items; track item.route) {
+                <a
+                  class="sidebar__link"
+                  [routerLink]="item.route"
+                  routerLinkActive="sidebar__link--active"
+                  (click)="closeMobile()"
+                >
+                  <span class="sidebar__link-icon sidebar__link-icon--sm">
+                    <app-ui-icon [name]="item.icon" size="sm" />
+                  </span>
+                  <span>{{ item.label }}</span>
+                </a>
+              }
+            </div>
+          }
+        }
+      </div>
+    }
+  </nav>
+
+  <div class="sidebar__footer">
+    @if (!layout.sidebarCollapsed()) {
+      <div class="sidebar__user">
+        <span class="sidebar__avatar">{{ userInitials() }}</span>
+        <div class="sidebar__user-info">
+          <span class="sidebar__user-name">{{ auth.currentUser()?.nombre }}</span>
+          <span class="sidebar__user-role">{{ roleLabel() }}</span>
+        </div>
+      </div>
+    } @else {
+      <span class="sidebar__avatar sidebar__avatar--solo" [title]="auth.currentUser()?.nombre ?? ''">{{
+        userInitials()
+      }}</span>
+    }
+    <button
+      type="button"
+      class="sidebar__logout"
+      [class.sidebar__logout--icon]="layout.sidebarCollapsed()"
+      (click)="auth.logout()"
+      [title]="layout.sidebarCollapsed() ? 'Cerrar sesión' : ''"
+    >
+      <app-ui-icon name="logout" size="sm" />
+      @if (!layout.sidebarCollapsed()) {
+        <span>Cerrar sesión</span>
+      }
+    </button>
+  </div>
+</aside>
+@if (layout.mobileMenuOpen()) {
+  <button type="button" class="sidebar__backdrop" aria-label="Cerrar menú" (click)="closeMobile()"></button>
+}
+

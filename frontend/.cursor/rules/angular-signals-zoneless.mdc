@@ -1,0 +1,14 @@
+---
+description: Signals y zoneless — pack angular-modern
+globs: "frontend/src/app/**/*.ts"
+alwaysApply: false
+---
+
+# Signals y zoneless
+
+- `provideZonelessChangeDetection()` en app config
+- Estado con `signal` / `computed`; inputs con `input()`
+- `inject()` para DI
+- OnPush en componentes de página
+- Control flow `@if`, `@for` en templates
+- `bootstrapApplication` sin NgModules

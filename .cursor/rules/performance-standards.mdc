@@ -1,0 +1,26 @@
+---
+description: Rendimiento en CRUD y listados — fases 1–4
+globs: "**/service/**,**/repository/**,**/pages/**,**/api/**,**/data-access/**"
+alwaysApply: false
+---
+
+# Rendimiento
+
+Referencia canónica: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+## Obligatorio en módulos CRUD / listados
+
+| Fase | Backend | Frontend |
+|------|---------|----------|
+| 1 | Sin N+1; fetch/join en listado y detalle | — |
+| 2 | Paginación; `/opciones` para selects | filtersReady; cancelar requests obsoletos |
+| 3 | DTOs ligeros para opciones | Caché de catálogos; selects → opciones |
+| 4 | size default 20, max 100; índices | Paginación UI; reset page al filtrar |
+
+## Al cerrar módulo
+
+Marcar checklist en skill `entregar-feature` y no cerrar sin fases aplicables completadas.
+
+## Packs
+
+Reglas más específicas en `.cursor/rules/_packs/` al copiar a backend/frontend.

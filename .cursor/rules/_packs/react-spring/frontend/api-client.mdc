@@ -1,0 +1,12 @@
+---
+description: Cliente HTTP centralizado — pack react-spring
+globs: "frontend/**/api/**"
+alwaysApply: false
+---
+
+# API client
+
+- Un `apiClient` configurado (base URL desde env)
+- Credenciales según auth del proyecto
+- Errores: mostrar `message` del JSON de respuesta
+- No duplicar lógica HTTP en páginas

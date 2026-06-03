@@ -1,0 +1,32 @@
+---
+description: Sincronizar documentación con cambios de modelo, API y pantallas
+alwaysApply: true
+---
+
+# Estándares de documentación
+
+## Matriz de sincronización
+
+| Cambio | Actualizar en raíz | Actualizar en código |
+|--------|-------------------|----------------------|
+| Modelo de datos | `docs/requirements.md`, `sql/` | Entidades / migraciones en `backend/` |
+| API REST | `docs/requirements.md`, `backend/docs/API.md` | Controllers, DTOs |
+| Pantallas / UX | `docs/requirements.md`, `frontend/docs/SCREENS.md` | Páginas, rutas |
+| Stack | `docs/tech-stack.md` | Manifests de build |
+| Arquitectura / flujos | `docs/ARCHITECTURE.md` | Según capa |
+| Rendimiento | `docs/PERFORMANCE.md` | Queries, paginación, UI listados |
+| Tests | `backend/docs/TESTING.md` | Clases de test |
+
+## Base de datos
+
+- No proponer re-ejecutar DDL en BD compartida sin acuerdo explícito.
+- Documentar política en [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
+
+## Idioma
+
+Documentación y mensajes de usuario en **español**, salvo que el proyecto defina otro idioma en `docs/tech-stack.md`.
+
+## Al cerrar una feature
+
+- Verificar filas de la matriz que apliquen.
+- Mencionar docs tocados en el reporte de [docs/test-reports/](docs/test-reports/).

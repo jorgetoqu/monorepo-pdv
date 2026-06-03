@@ -1,0 +1,46 @@
+---
+description: Estándares de pruebas — matriz por módulo, no inventar framework
+globs: "**/*Test*,**/*.spec.ts,**/*.spec.js,**/*_test.go"
+alwaysApply: false
+---
+
+# Estándares de pruebas
+
+Usar solo el stack de tests definido en [docs/tech-stack.md](docs/tech-stack.md). No añadir frameworks nuevos sin acuerdo.
+
+## Tipos (genérico)
+
+| Tipo | Ubicación típica | Alcance |
+|------|------------------|---------|
+| Unitaria | `service/`, `domain/` | Sin BD; mocks |
+| API / integración | `controller/`, `api/tests/` | HTTP end-to-end |
+| UI / componente | `__tests__/`, `*.spec.ts` | Según pack frontend |
+
+## Matriz mínima por módulo REST (adaptar nombres)
+
+| # | Escenario | Assert mínimo |
+|---|-----------|---------------|
+| 1 | Listado | 200, colección |
+| 2 | Listado filtrado | 200, contiene dato de test |
+| 3 | Detalle | 200, campos clave |
+| 4 | Not found | 4xx, mensaje legible |
+| 5 | Crear | 201/200, identificador |
+| 6 | Validación entrada | 400, mensaje |
+| 7 | Regla de negocio | 400/409 según dominio |
+| 8 | Actualizar | 200 si existe PUT/PATCH |
+| 9 | RN en actualización | 400 si aplica |
+| 10 | Baja / delete OK | 204/200 si aplica |
+| 11 | Baja bloqueada | 400 por dependencias |
+
+Documentar matriz en `backend/docs/TESTING.md` al crear el backend.
+
+## Al terminar módulo
+
+1. Clase/archivo de test del módulo creado o ampliado
+2. Ejecutar comando de test del módulo en la **misma sesión**
+3. PASS antes de cerrar tarea
+4. Suite completa al entregar feature ([delivery-workflow.mdc](delivery-workflow.mdc))
+
+## Referencia pack
+
+Ver `_packs/` y [docs/packs/](docs/packs/) para convenciones Spring ApiTest o Vitest.

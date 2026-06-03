@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "type": "prompt",
+        "prompt": "Antes de cerrar, si en esta sesión se implementó o modificó código de aplicación verifica:\n\n1. **Documentación:** requirements.md, backend/docs/API.md, frontend/docs/SCREENS.md, backend/docs/TESTING.md según aplique.\n\n2. **Módulo nuevo (backend):** ¿Existen tests de API/integración con cobertura según testing-standards.mdc? Si falta, indícalo y no des por terminada la tarea.\n\n3. **Tests ejecutados:** ¿Se corrió el comando de tests del módulo o suite (`cd backend && ./gradlew test`) en esta sesión con PASS? Si no se ejecutó o falló, indícalo explícitamente.\n\n4. **Frontend:** si hubo cambios, ¿`cd frontend && npm run build` pasó y SCREENS.md está actualizado?\n\n5. **Rendimiento:** si hubo CRUD/listado, ¿checklist fases 1–4 de docs/PERFORMANCE.md aplicado?\n\n6. **Reporte:** ¿Existe entrada en docs/test-reports/ con PASS o FAIL cuando correspondía?\n\nSi falta algo, comunícalo al usuario antes de dar la tarea por cerrada."
+      }
+    ]
+  }
+}

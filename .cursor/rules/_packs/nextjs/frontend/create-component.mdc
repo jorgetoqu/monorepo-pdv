@@ -1,0 +1,13 @@
+---
+description: Componentes Next.js — pack nextjs (referencia curso day-02)
+globs: "frontend/src/**/*.tsx"
+alwaysApply: false
+---
+
+# Componentes Next.js
+
+- Carpeta por componente; export nombrado
+- `page.tsx`: composición y fetch, sin componentes inline grandes
+- Server Components por defecto; cliente solo si hace falta
+- Props tipadas desde `@/types`
+- Test co-localizado en `__test__/` (Vitest + Testing Library)

@@ -1,0 +1,12 @@
+---
+description: Reglas de negocio en capa service — pack react-spring
+globs: "backend/**/service/**"
+alwaysApply: false
+---
+
+# Reglas de negocio
+
+- Implementar RN-* documentadas en `docs/requirements.md`
+- Validaciones transaccionales en **service**, no en controller
+- Mensajes de error en español
+- No duplicar validación que ya exige la BD sin mensaje claro al usuario

@@ -1,0 +1,21 @@
+# Entorno
+.env
+.env.local
+*.local
+
+# Builds
+node_modules/
+dist/
+build/
+target/
+.angular/
+
+# IDE / Cursor
+.cursor/plans/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

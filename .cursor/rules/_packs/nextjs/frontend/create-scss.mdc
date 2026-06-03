@@ -1,0 +1,12 @@
+---
+description: SCSS modules — pack nextjs
+globs: "frontend/src/**/*.scss"
+alwaysApply: false
+---
+
+# SCSS
+
+- Tokens en `vars.scss` o equivalente global
+- Clases en camelCase en modules
+- Estilos de página: solo layout; detalle en componentes
+- No duplicar tokens fuera del archivo de variables

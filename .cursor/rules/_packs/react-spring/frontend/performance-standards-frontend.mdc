@@ -1,0 +1,15 @@
+---
+description: Rendimiento frontend listados — pack react-spring
+globs: "frontend/**/pages/**,frontend/**/api/**"
+alwaysApply: false
+---
+
+# Rendimiento frontend
+
+Ver [docs/PERFORMANCE.md](../../../../docs/PERFORMANCE.md).
+
+- `PageResponse` en listados
+- `filtersReady` antes de fetch
+- `AbortController` al cambiar filtros
+- Selects → `/opciones` o caché, no listado completo
+- Reset página al cambiar filtros

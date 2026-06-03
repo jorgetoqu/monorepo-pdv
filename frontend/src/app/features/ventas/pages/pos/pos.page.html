@@ -1,0 +1,242 @@
+<div class="pos-page page-content">
+  <header class="pos-header">
+    <div>
+      <h1 class="pos-header__title">Punto de venta</h1>
+      <p class="pos-header__sub">Folio estimado: <strong>{{ folioPreview() }}</strong></p>
+    </div>
+    <div class="pos-header__actions">
+      @if (suspendidas().length) {
+        <button type="button" class="btn btn--ghost btn--sm" (click)="showSuspendList.set(!showSuspendList())">
+          Ventas suspendidas ({{ suspendidas().length }})
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="alert alert--error">{{ error() }}</div>
+  }
+  @if (success()) {
+    <div class="alert alert--success">{{ success() }}</div>
+  }
+
+  @if (showSuspendList()) {
+    <div class="pos-suspend-list card">
+      @for (s of suspendidas(); track s.id) {
+        <button type="button" class="pos-suspend-item" (click)="retomar(s)">
+          <span>#{{ s.id }} — {{ s.clienteNombre || 'Sin cliente' }} — {{ s.total | currencyMx }}</span>
+          <app-ui-button
+            variant="ghost"
+            icon="trash"
+            [iconOnly]="true"
+            title="Descartar"
+            (clicked)="descartarSuspendida(s.id, $event)"
+          />
+        </button>
+      }
+    </div>
+  }
+
+  <div class="pos-layout">
+    <section class="pos-catalog">
+      <div class="pos-search">
+        <app-ui-icon name="search" />
+        <input
+          #searchInput
+          class="field-input"
+          placeholder="Buscar producto o escanear código de barras…"
+          [ngModel]="busqueda()"
+          (ngModelChange)="onSearchInput($event)"
+          (keydown)="onSearchKeydown($event)"
+        />
+      </div>
+
+      <div class="pos-categories">
+        <button
+          type="button"
+          class="pos-chip"
+          [class.pos-chip--active]="categoriaId() === null"
+          (click)="filterCategoria(null)"
+        >
+          Todos
+        </button>
+        @for (c of categorias(); track c.id) {
+          <button
+            type="button"
+            class="pos-chip"
+            [class.pos-chip--active]="categoriaId() === +c.id"
+            (click)="filterCategoria(+c.id)"
+          >
+            {{ c.etiqueta }}
+          </button>
+        }
+      </div>
+
+      @if (loading()) {
+        <p class="pos-loading">Cargando productos…</p>
+      } @else if (productos().length === 0) {
+        <p class="pos-empty">No hay productos con stock.</p>
+      } @else {
+        <div class="pos-grid">
+          @for (p of productos(); track p.codigoInterno) {
+            <button type="button" class="pos-product-card" (click)="addProduct(p)">
+              <div class="pos-product-card__img">
+                @if (p.urlImagen) {
+                  <img [src]="p.urlImagen" [alt]="p.nombre" loading="lazy" />
+                } @else {
+                  <app-ui-icon name="box" />
+                }
+              </div>
+              <div class="pos-product-card__body">
+                <span class="pos-product-card__name">{{ p.nombre }}</span>
+                <span class="pos-product-card__price">{{ p.precioVenta | currencyMx }}</span>
+                <span class="pos-product-card__stock">Stock: {{ p.stockActual }}</span>
+              </div>
+            </button>
+          }
+        </div>
+        @if (totalPages() > 1) {
+          <div class="pos-pager">
+            <button type="button" class="btn btn--ghost btn--sm" [disabled]="page() === 0" (click)="goPage(page() - 1)">
+              Anterior
+            </button>
+            <span>Pág. {{ page() + 1 }} / {{ totalPages() }}</span>
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm"
+              [disabled]="page() >= totalPages() - 1"
+              (click)="goPage(page() + 1)"
+            >
+              Siguiente
+            </button>
+          </div>
+        }
+      }
+    </section>
+
+    <aside class="pos-cart">
+      <div class="pos-cart__meta">
+        <label class="pos-field">
+          <span>Cliente</span>
+          <select
+            class="field-input"
+            [ngModel]="cart.clienteId()"
+            (ngModelChange)="cart.clienteId.set($event ? +$event : null)"
+          >
+            @for (c of clientes(); track c.id) {
+              <option [ngValue]="+c.id">{{ c.etiqueta }}</option>
+            }
+          </select>
+        </label>
+        @if (auth.isAdmin()) {
+          <label class="pos-field">
+            <span>Vendedor</span>
+            <select
+              class="field-input"
+              [ngModel]="cart.vendedorUsername()"
+              (ngModelChange)="cart.vendedorUsername.set($event)"
+            >
+              @for (v of vendedores(); track v.id) {
+                <option [ngValue]="v.id">{{ v.etiqueta }}</option>
+              }
+            </select>
+          </label>
+        }
+      </div>
+
+      <div class="pos-cart__lines">
+        @if (cart.isEmpty()) {
+          <p class="pos-empty">Carrito vacío</p>
+        }
+        @for (line of cart.lines(); track line.productoCodigo) {
+          <div class="pos-cart-line">
+            <div class="pos-cart-line__info">
+              <strong>{{ line.nombre }}</strong>
+              <span>{{ line.precioUnitario | currencyMx }} c/u</span>
+            </div>
+            <div class="pos-cart-line__qty">
+              <button type="button" class="btn btn--ghost btn--sm" (click)="changeQty(line.productoCodigo, line.cantidad - 1)">−</button>
+              <input
+                type="number"
+                class="field-input field-input--sm"
+                min="1"
+                [ngModel]="line.cantidad"
+                (ngModelChange)="changeQty(line.productoCodigo, +$event)"
+              />
+              <button type="button" class="btn btn--ghost btn--sm" (click)="changeQty(line.productoCodigo, line.cantidad + 1)">+</button>
+            </div>
+            <div class="pos-cart-line__total">
+              {{ line.precioUnitario * line.cantidad | currencyMx }}
+              <button type="button" class="btn btn--ghost btn--sm" (click)="cart.removeLine(line.productoCodigo)">
+                <app-ui-icon name="times" />
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="pos-totals">
+        <div class="pos-totals__row"><span>Subtotal</span><span>{{ cart.subtotal() | currencyMx }}</span></div>
+        <div class="pos-totals__row pos-totals__row--coupon">
+          <span>Cupón</span>
+          <div class="pos-coupon">
+            <input class="field-input field-input--sm" placeholder="Código" [ngModel]="cuponInput()" (ngModelChange)="cuponInput.set($event)" />
+            <button type="button" class="btn btn--ghost btn--sm" (click)="applyCupon()">Aplicar</button>
+          </div>
+        </div>
+        @if (cart.descuento() > 0) {
+          <div class="pos-totals__row pos-totals__row--discount">
+            <span>Descuento</span><span>−{{ cart.descuento() | currencyMx }}</span>
+          </div>
+        }
+        <div class="pos-totals__row">
+          <span>IVA (16%)</span>
+          <span>{{ cart.montoIva() | currencyMx }}</span>
+        </div>
+        <div class="pos-totals__row pos-totals__row--total">
+          <span>Total</span><span>{{ cart.total() | currencyMx }}</span>
+        </div>
+      </div>
+
+      <label class="pos-field">
+        <span>Notas</span>
+        <textarea class="field-input" rows="2" [ngModel]="cart.notas()" (ngModelChange)="cart.notas.set($event)"></textarea>
+      </label>
+
+      <div class="pos-payments">
+        <span>Método de pago</span>
+        <div class="pos-payments__options">
+          @for (m of metodosPago(); track m.id) {
+            <button
+              type="button"
+              class="pos-pay-btn"
+              [class.pos-pay-btn--active]="cart.metodoPagoId() === m.id"
+              (click)="cart.metodoPagoId.set(m.id)"
+            >
+              {{ m.valor }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="pos-actions">
+        <button type="button" class="btn btn--secondary" (click)="confirmSuspender()" [disabled]="cart.isEmpty()">
+          Suspender
+        </button>
+        <button type="button" class="btn btn--ghost" (click)="clearCart()" [disabled]="cart.isEmpty()">Limpiar</button>
+        <button type="button" class="btn btn--primary" (click)="cobrar()" [disabled]="cart.isEmpty() || saving()">
+          {{ saving() ? 'Cobrando…' : 'Cobrar' }}
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <app-confirm-modal
+    [open]="showSuspendConfirm()"
+    title="Suspender venta"
+    message="¿Guardar esta venta para retomarla después?"
+    confirmLabel="Suspender"
+    (confirm)="suspender()"
+    (cancel)="showSuspendConfirm.set(false)"
+  />
+</div>

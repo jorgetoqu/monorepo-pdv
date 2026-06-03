@@ -1,0 +1,24 @@
+---
+description: Patrón módulo CRUD frontend — pack react-spring
+globs: "frontend/**/pages/**"
+alwaysApply: false
+---
+
+# Módulo CRUD frontend
+
+## Orden
+
+1. `src/types/<entidad>.types.ts`
+2. `src/api/<entidad>.api.ts`
+3. `src/pages/<modulo>/<entidad>Validation.ts`
+4. Páginas: list, create, detail
+5. Rutas
+6. `frontend/docs/SCREENS.md`
+
+## Backend asociado
+
+Si hay endpoints nuevos: `<Modulo>ApiTest` con PASS antes de cerrar (ver testing-standards en backend).
+
+## UI
+
+Reutilizar componentes comunes; tokens en CSS global — ver design-system.

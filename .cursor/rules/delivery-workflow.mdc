@@ -1,0 +1,24 @@
+---
+description: Flujo de entrega — skill, tests, build y reporte
+alwaysApply: true
+---
+
+# Flujo de entrega
+
+Al implementar features:
+
+1. Seguir skill [.cursor/skills/entregar-feature/SKILL.md](../skills/entregar-feature/SKILL.md)
+2. Actualizar docs según [documentation-standards.mdc](documentation-standards.mdc)
+3. **Módulo nuevo (backend):** tests de API/integración por módulo según [testing-standards.mdc](testing-standards.mdc); ejecutar `{{TEST_CMD_BACKEND}}` en la misma sesión
+4. **CRUD/listados:** checklist rendimiento fases 1–4 en [docs/PERFORMANCE.md](docs/PERFORMANCE.md)
+5. **Frontend con cambios:** `{{BUILD_CMD_FRONTEND}}` y actualizar `frontend/docs/SCREENS.md`
+6. Generar reporte en `docs/test-reports/` usando [_template.md](docs/test-reports/_template.md) o el script en `scripts/`
+
+## No cerrar tarea sin
+
+- Tests del módulo creados (si hubo API/recurso nuevo)
+- Checklist rendimiento (si hubo CRUD/listado)
+- Comando de tests ejecutado con **PASS** (o FAIL documentado con plan)
+- Reporte PASS/FAIL en `docs/test-reports/` cuando corresponda
+
+Comandos concretos: [docs/tech-stack.md](docs/tech-stack.md) y [AGENTS.md](../AGENTS.md).

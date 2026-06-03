@@ -1,0 +1,27 @@
+---
+description: Estilo y sincronización de archivos Markdown
+globs: "**/*.md"
+alwaysApply: false
+---
+
+# Documentación Markdown
+
+## Estilo
+
+- Enlaces relativos entre docs del repo.
+- Tablas para matrices (HU, RN, trazabilidad).
+- Español salvo términos técnicos estándar en inglés.
+
+## Cambios sensibles
+
+- **SQL / DDL:** no proponer re-ejecutar en BD compartida sin confirmación ([docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)).
+- **requirements.md:** mantener HUs, RN y fuera de alcance coherentes.
+- **test-reports:** no borrar reportes históricos; añadir entradas nuevas.
+
+## Placeholders
+
+Al iniciar proyecto, reemplazar `{{PROJECT_NAME}}`, `{{V1_SCOPE}}`, `{{TEST_CMD_*}}` en AGENTS y docs.
+
+## Rules espejo
+
+Si editas una regla `.mdc` activa, actualizar [docs/rules/](docs/rules/) según [document-rules.mdc](document-rules.mdc).

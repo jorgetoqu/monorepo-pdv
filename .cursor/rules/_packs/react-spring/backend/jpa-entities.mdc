@@ -1,0 +1,13 @@
+---
+description: Entidades JPA — pack react-spring
+globs: "backend/**/entity/**"
+alwaysApply: false
+---
+
+# Entidades JPA
+
+- Tablas `snake_case` singular
+- PK según modelo en `docs/requirements.md`
+- Campos de auditoría si el modelo los define
+- No usar `ddl-auto` create/update en BD compartida
+- Alinear con `sql/` de referencia en raíz

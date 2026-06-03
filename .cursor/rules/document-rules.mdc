@@ -1,0 +1,44 @@
+---
+description: Mantener espejo humano en docs/rules/ al crear o editar reglas .mdc
+alwaysApply: true
+---
+
+# Documentar reglas de Cursor
+
+Al **crear** o **cambiar** un archivo en `.cursor/rules/*.mdc` (excepto `_packs/`), mantener alineada la documentación en [docs/rules/](docs/rules/).
+
+## Archivos a tocar
+
+| Acción | Archivo |
+|--------|---------|
+| Nueva regla `mi-regla.mdc` | Crear `docs/rules/mi-regla.md` |
+| Regla modificada | Actualizar el `.md` homónimo |
+| Siempre | Actualizar tabla en [docs/rules/README.md](docs/rules/README.md) |
+
+Nombre del doc = nombre del `.mdc` sin extensión (kebab-case).
+
+## Plantilla (`docs/rules/<nombre>.md`)
+
+```markdown
+# Regla: <Título legible>
+
+| | |
+| --- | --- |
+| **Archivo fuente** | `.cursor/rules/<nombre>.mdc` |
+| **Descripción** | <description del frontmatter> |
+| **Alcance (`globs`)** | `<globs o —>` |
+| **Siempre activa** | Sí/No |
+
+## Objetivo
+
+<1–3 frases>
+
+## Contenido resumido
+
+- Punto 1
+- Punto 2
+```
+
+## Excepciones
+
+- Reglas en `.cursor/rules/_packs/` — documentadas en [docs/packs/](docs/packs/), no requieren espejo individual en `docs/rules/` salvo que se activen en la raíz.

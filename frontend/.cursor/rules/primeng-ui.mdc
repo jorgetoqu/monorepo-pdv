@@ -1,0 +1,35 @@
+---
+description: PrimeNG y capa UI reutilizable — frontend
+globs: "frontend/src/app/**/*.ts"
+alwaysApply: false
+---
+
+# PrimeNG y componentes UI
+
+## Stack UI
+
+- **PrimeNG 21** + **@primeuix/themes** (preset `AbarrotesPreset`)
+- **PrimeIcons** vía `app-ui-icon` y `APP_ICONS`
+- Configuración global: `core/primeng/primeng.config.ts`
+
+## Reglas
+
+1. **No importar PrimeNG directamente en pages/features.** Usar wrappers en `shared/components/` o `shared/ui/`.
+2. **Iconos:** solo `app-ui-icon` + `APP_ICONS`; no SVG inline ni `[innerHTML]` para iconos.
+3. **Botones:** preferir `app-ui-button` (variantes `primary` | `secondary` | `danger` | `ghost`).
+4. **Formularios:** mantener `app-form-field`; selects de catálogo con `app-entity-select` (PrimeNG Select).
+5. **Modales / tags / paginación:** `app-confirm-modal`, `app-status-badge`, `app-pagination`.
+6. **Tema:** colores alineados a `--color-*` en `styles.scss`; no hardcodear hex en componentes.
+
+## Wrappers existentes
+
+| Wrapper | PrimeNG base |
+|---------|----------------|
+| `app-ui-icon` | PrimeIcons |
+| `app-ui-button` | `p-button` |
+| `app-status-badge` | `p-tag` |
+| `app-confirm-modal` | `p-dialog` |
+| `app-pagination` | `p-paginator` |
+| `app-entity-select` | `p-select` |
+| `app-stat-card` | `p-card` |
+| `app-help-icon` | `p-tooltip` + `app-ui-icon` |

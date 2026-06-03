@@ -1,0 +1,37 @@
+---
+description: Planificar antes de ejecutar; esperar autorización explícita del usuario
+alwaysApply: true
+---
+
+# Plan → revisión → ejecución
+
+## Cuándo planificar primero
+
+- Features nuevas o cambios que toquen varios archivos/repos
+- Refactors, migraciones, cambios de arquitectura
+- Cuando el usuario esté en **Plan mode** o pida un plan
+
+## Flujo
+
+1. **Explorar** — leer docs y código relevante; no asumir.
+2. **Plan** — objetivos, archivos, riesgos, orden de pasos; sin código salvo que lo pidan.
+3. **Revisión** — esperar aprobación o modificaciones del usuario.
+4. **Ejecución** — implementar el plan acordado; no ampliar alcance sin avisar.
+
+## Palabras de autorización
+
+Ejecutar cambios amplios solo tras confirmación explícita, por ejemplo:
+
+- «autorizo», «ejecuta», «implementa el plan», «adelante»
+
+Si el usuario solo pidió el plan, **no** generes código ni commits.
+
+## Alcance durante ejecución
+
+- Seguir el plan aprobado; desviaciones menores están bien si se documentan.
+- Desviaciones mayores → detener y proponer actualización del plan.
+
+## Documentación del plan
+
+- Planes largos pueden vivir en `.cursor/plans/` o en el chat.
+- Registrar prompts relevantes en [docs/prompts-used.md](docs/prompts-used.md) si el usuario lo pide.

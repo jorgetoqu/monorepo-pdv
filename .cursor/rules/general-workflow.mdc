@@ -1,0 +1,53 @@
+---
+description: Cómo debe trabajar el agente en este proyecto — verificación, diffs mínimos, seguridad
+alwaysApply: true
+---
+
+# General Workflow
+
+## 1. Antes de hacer cambios
+
+- Revisa la estructura actual del proyecto.
+- No asumas archivos, carpetas o dependencias sin verificarlos.
+- Identifica el contexto del módulo antes de proponer código.
+- Si falta información, indica qué se necesita antes de avanzar.
+- No modifiques archivos no relacionados con la tarea.
+
+## 2. Forma de trabajo
+
+- Trabaja paso a paso; prioriza cambios pequeños.
+- Mantén separación de responsabilidades.
+- Respeta [docs/file-responsibility-map.md](docs/file-responsibility-map.md) y [docs/project-structure.md](docs/project-structure.md).
+
+## 3. Código
+
+- Nombres descriptivos; evita duplicar lógica.
+- No agregues dependencias sin justificar.
+- No generes archivos innecesarios ni código experimental sin pedirlo.
+
+## 4. Documentación
+
+- Actualiza docs según [documentation-standards.mdc](documentation-standards.mdc).
+- Actualiza `README.md` si cambia instalación o estructura.
+
+## 5. Git
+
+- Commits pequeños; no incluyas secretos ni builds.
+- Verifica `.gitignore` antes de commitear.
+
+## 6. Seguridad
+
+- Variables de entorno para secretos; ver [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md).
+- No hardcodees credenciales.
+
+## 7. Respuestas
+
+- Explica el plan antes de ejecutar cambios grandes.
+- Indica archivos tocados y comandos de verificación al final.
+
+## 8. Prioridad
+
+1. Entender el objetivo
+2. Revisar contexto (`AGENTS.md`, `docs/requirements.md`)
+3. Cambio mínimo que resuelva el problema
+4. Mantener el proyecto ordenado

@@ -1,0 +1,37 @@
+---
+description: Contexto de producto V1, fuentes de verdad y alcance
+alwaysApply: true
+---
+
+# Sistema de Inventario y Ventas para Abarrotes — V1
+
+## Alcance
+
+Sistema web para tienda de abarrotes: productos, categorías, proveedores, compras, ventas, movimientos de inventario, reportes básicos y login con roles Administrador y Cajero.
+
+Detalle en [docs/requirements.md](docs/requirements.md).
+
+## Fuentes de verdad
+
+| Tema | Documento |
+|------|-----------|
+| Requerimientos | [docs/requirements.md](docs/requirements.md) |
+| Arquitectura | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Stack | [docs/tech-stack.md](docs/tech-stack.md) |
+| Entorno | [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) |
+
+## Layout
+
+- Raíz: documentación y gobernanza Cursor
+- `backend/`: código servidor
+- `frontend/`: código cliente
+
+Ver [docs/REPOS.md](docs/REPOS.md).
+
+## Reglas de negocio
+
+Documentar en `docs/requirements.md` tabla RN-*. Implementar en capa **service** del backend, no en controllers ni UI.
+
+## Fuera de alcance
+
+Listar en `docs/requirements.md`. No proponer sin cambio explícito de alcance. Ver también [scope-guardrails.mdc](scope-guardrails.mdc).

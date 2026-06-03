@@ -1,0 +1,13 @@
+---
+description: Tests Vitest — pack angular-modern
+globs: "frontend/**/*.spec.ts"
+alwaysApply: false
+---
+
+# Testing Angular (Vitest)
+
+- Usar `ng test` / Vitest según `angular.json`
+- Spec por componente o servicio crítico
+- `TestBed` + `provideRouter` para componentes con rutas
+- Tras cambios en `app.component` o shell: smoke test de creación
+- No añadir runner distinto sin actualizar tech-stack

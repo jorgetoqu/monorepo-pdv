@@ -1,0 +1,14 @@
+---
+description: Convenciones Java y Spring Boot — pack react-spring
+globs: "backend/**/*.java"
+alwaysApply: false
+---
+
+# Spring Boot backend
+
+- Definir paquete base en `docs/tech-stack.md`
+- Capas: controller → service → repository
+- API bajo prefijo acordado (ej. `/api/v1/`)
+- `ddl-auto: validate` si BD ya existe
+- Errores de negocio: excepción de dominio + campo `message` en español
+- **Nuevo controller:** crear `<Modulo>ApiTest` y ejecutar tests del módulo (ver testing-standards)

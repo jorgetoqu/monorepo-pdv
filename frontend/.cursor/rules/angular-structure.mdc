@@ -1,0 +1,23 @@
+---
+description: Estructura Angular por capas — pack angular-modern
+globs: "frontend/src/app/**/*.ts"
+alwaysApply: false
+---
+
+# Estructura Angular
+
+```
+src/app/
+├── core/       # singleton: auth, api, guards, interceptors
+├── layout/     # shell, header
+├── shared/     # UI y pipes reutilizables
+└── features/<feature>/
+    ├── data-access/
+    ├── models/
+    ├── pages/
+    └── <feature>.routes.ts
+```
+
+- Standalone components; lazy `loadComponent` / `loadChildren`
+- Facade en `data-access/` para lógica del feature
+- No lógica HTTP en templates ni en pages sin facade/service

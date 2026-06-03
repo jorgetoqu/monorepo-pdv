@@ -1,0 +1,15 @@
+---
+description: Rendimiento backend — pack react-spring
+globs: "backend/**/repository/**,backend/**/service/**,backend/**/controller/**"
+alwaysApply: false
+---
+
+# Rendimiento backend
+
+Ver [docs/PERFORMANCE.md](../../../../docs/PERFORMANCE.md).
+
+- JOIN FETCH / queries sin N+1 en listados y detalle
+- `PageResponse` + `page`/`size` en listados
+- `GET /opciones` para dropdowns
+- `@Transactional(readOnly = true)` en lecturas
+- DEFAULT_SIZE 20, MAX_SIZE 100

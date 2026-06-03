@@ -1,0 +1,1 @@
+-- Espejo documentación — ver backend/src/main/resources/db/migration/V3__v1_1_pos.sql

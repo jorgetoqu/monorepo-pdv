@@ -1,0 +1,12 @@
+---
+description: Design system CSS — pack react-spring
+globs: "frontend/**/*.{tsx,css}"
+alwaysApply: false
+---
+
+# UI design system
+
+- Tokens en hoja global (`index.css` o equivalente)
+- **No** colores hex inline en componentes
+- Ver [docs/design-system.md](../../../../docs/design-system.md)
+- Cambios visuales no alteran reglas de negocio

@@ -1,0 +1,31 @@
+---
+description: Gobernanza de arquitectura — leer docs antes de codear, respetar capas
+alwaysApply: true
+---
+
+# Gobernanza de arquitectura
+
+Antes de crear o modificar código de aplicación:
+
+1. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+2. [docs/project-structure.md](docs/project-structure.md)
+3. [docs/file-responsibility-map.md](docs/file-responsibility-map.md)
+4. [docs/tech-stack.md](docs/tech-stack.md)
+
+## Reglas
+
+- No mezclar código `backend/` con `frontend/`.
+- No mezclar lógica de negocio con presentación.
+- No duplicar responsabilidades ya cubiertas por un archivo existente.
+- No cambiar el stack sin actualizar `tech-stack.md` y acuerdo del usuario.
+- Crear carpetas solo según `project-structure.md` o justificando desviación.
+
+## Capas
+
+**Backend:** handler/controller → service → repository → persistencia
+
+**Frontend:** pages/features → components → api/data-access → types
+
+## Código en subcarpetas
+
+Las rules específicas del stack viven en `backend/.cursor/rules` y `frontend/.cursor/rules` (copiadas desde [docs/packs/](docs/packs/)). La raíz mantiene gobernanza transversal.

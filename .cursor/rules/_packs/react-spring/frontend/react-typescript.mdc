@@ -1,0 +1,12 @@
+---
+description: React + TypeScript + Vite — pack react-spring
+globs: "frontend/**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# React + TypeScript
+
+- Strict TypeScript; API solo en `src/api/`
+- UI y mensajes en español
+- Actualizar `frontend/docs/SCREENS.md` en módulos nuevos
+- `npm run build` antes de cerrar feature con cambios UI

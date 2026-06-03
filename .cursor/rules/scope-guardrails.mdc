@@ -1,0 +1,34 @@
+---
+description: Límites de alcance V1 — qué no agregar sin requisito explícito
+alwaysApply: true
+---
+
+# Guardrails de alcance
+
+No implementar ni proponer activamente sin estar en [docs/requirements.md](docs/requirements.md):
+
+## Infraestructura y arquitectura
+
+- Microservicios si el diseño acordado es monolito
+- Colas, event sourcing, CQRS sin requisito
+- Cambio de stack definido en [docs/tech-stack.md](docs/tech-stack.md)
+
+## Producto (ejemplos habituales)
+
+- OAuth / SSO / MFA (si V1 solo define login simple)
+- Pagos, facturación, suscripciones
+- Reportes BI / dashboards analíticos avanzados
+- Integraciones externas no listadas
+- Portal multi-rol no especificado en V1
+- Paginación/filtro en backend si el contrato V1 es lista simple *(ajustar por proyecto)*
+
+## Calidad
+
+- Nuevos frameworks de test no listados en tech-stack
+- Dependencias de la denylist en tech-stack
+
+## Si el usuario pide algo fuera de alcance
+
+1. Indicar que no está en V1 según `requirements.md`
+2. Proponer documentar como V2 o actualizar requirements primero
+3. No implementar hasta acuerdo explícito

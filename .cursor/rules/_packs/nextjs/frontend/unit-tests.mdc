@@ -1,0 +1,12 @@
+---
+description: Unit tests Vitest — pack nextjs
+globs: "frontend/**/__test__/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Unit tests
+
+- Vitest + Testing Library
+- Ubicación: `__test__/` junto al componente
+- Probar interacción y render, no Server Components async directamente
+- Mantener tests al crear o modificar componentes UI
